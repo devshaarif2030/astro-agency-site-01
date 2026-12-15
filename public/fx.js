@@ -33,6 +33,30 @@
   };
   addEventListener('scroll', () => { if (!scrolling) { scrolling = true; requestAnimationFrame(settle); } }, { passive: true });
 
+  // Sticky glass header: appears after the hero, hides on scroll down, returns on scroll up
+  const hero = document.querySelector('.hero'), navEl = document.querySelector('.nav');
+  if (hero && navEl) {
+    let lastS = scrollY, ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const y = scrollY, past = y > hero.offsetHeight;
+      if (past !== root.classList.contains('stuck')) {
+        // keep the hero's height steady when the nav leaves the flow
+        hero.style.paddingTop = past ? navEl.offsetHeight + 'px' : '';
+        root.classList.toggle('stuck', past);
+      }
+      if (past && !root.classList.contains('menu-open') && !navEl.matches(':hover, :focus-within')) {
+        if (y > lastS + 6) root.classList.add('nav-hide');
+        else if (y < lastS - 6) root.classList.remove('nav-hide');
+      } else root.classList.remove('nav-hide');
+      const max = document.documentElement.scrollHeight - innerHeight;
+      navEl.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
+      lastS = y;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  }
+
   // Mobile menu: full screen, circle reveal from the button
   const mnav = document.getElementById('mnav'), burger = document.querySelector('.burger');
   if (mnav && burger) {
