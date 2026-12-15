@@ -18,7 +18,14 @@
     const off = canvas.transferControlToOffscreen();
     const worker = new Worker('/silk-worker.js');
     worker.onmessage = () => canvas.classList.add('on');
-    worker.postMessage({ type: 'init', canvas: off, colors: flat(checked ? checked.value : 'teal'), still: matchMedia('(prefers-reduced-motion: reduce)').matches, ...dims() }, [off]);
+    worker.postMessage({ type: 'init', canvas: off, colors: flat(checked ? checked.value : 'teal'), still: false, ...dims() }, [off]);
+    let pend = false, px = 0.6, py = 0.5;
+    const hero = canvas.parentElement;
+    hero.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width; py = 1 - (e.clientY - r.top) / r.height;
+      if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; worker.postMessage({ type: 'mouse', x: px, y: py }); }); }
+    }, { passive: true });
     let rt = 0;
     addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => worker.postMessage({ type: 'size', ...dims() }), 150); }, { passive: true });
     new IntersectionObserver(([e]) => worker.postMessage({ type: 'run', on: e.isIntersecting && !document.hidden })).observe(canvas);

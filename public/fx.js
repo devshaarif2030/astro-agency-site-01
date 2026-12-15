@@ -1,0 +1,88 @@
+// Small motion layer: cursor, magnetic buttons, tilt cards, pointer-follow previews,
+// scroll-speed marquees and a reveal fallback. Pointer work is batched into one rAF.
+(() => {
+  const root = document.documentElement;
+  root.classList.add('fx');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Reveal fallback where CSS scroll-driven animations are not supported
+  if (!(window.CSS && CSS.supports('animation-timeline: view()'))) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  }
+
+  // Marquees speed up and skew with scroll velocity
+  const tracks = [...document.querySelectorAll('.big-mq .track, .ticker-track')];
+  const bigs = [...document.querySelectorAll('.big-mq')];
+  let lastY = scrollY, vel = 0, scrolling = false;
+  const settle = () => {
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel += (Math.max(-60, Math.min(60, dy)) - vel) * 0.18;
+    const rate = 1 + Math.abs(vel) / 6;
+    for (const t of tracks) for (const a of t.getAnimations()) a.playbackRate = vel < -0.5 ? -rate : rate;
+    const skew = (-vel / 4).toFixed(2) + 'deg';
+    for (const b of bigs) b.style.setProperty('--skew', skew);
+    if (Math.abs(vel) > 0.05 || Math.abs(dy) > 0) requestAnimationFrame(settle);
+    else { scrolling = false; for (const t of tracks) for (const a of t.getAnimations()) a.playbackRate = 1; }
+  };
+  addEventListener('scroll', () => { if (!scrolling) { scrolling = true; requestAnimationFrame(settle); } }, { passive: true });
+
+  if (!fine) return;
+
+  // Cursor
+  const cur = document.querySelector('.cursor');
+  let tx = -100, ty = -100, cx = -100, cy = -100, moving = false;
+  const follow = () => {
+    cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
+    cur.style.setProperty('--cx', cx.toFixed(1) + 'px');
+    cur.style.setProperty('--cy', cy.toFixed(1) + 'px');
+    if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) requestAnimationFrame(follow); else moving = false;
+  };
+  addEventListener('pointermove', (e) => {
+    tx = e.clientX; ty = e.clientY;
+    if (!moving) { moving = true; requestAnimationFrame(follow); }
+  }, { passive: true });
+  document.addEventListener('pointerover', (e) => {
+    const t = e.target;
+    cur.classList.toggle('view', !!t.closest('.proj'));
+    cur.classList.toggle('link', !t.closest('.proj') && !!t.closest('a, button, label, summary'));
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('[data-mag]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.3).toFixed(1) + 'px');
+      el.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.4).toFixed(1) + 'px');
+    });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px'); });
+  });
+
+  // 3D tilt + glare on project cards
+  document.querySelectorAll('[data-tilt]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.classList.add('hot');
+      el.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+      el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.classList.remove('hot');
+      el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+    });
+  });
+
+  // Service preview image follows the pointer
+  document.querySelectorAll('.svc-row').forEach((row) => {
+    row.addEventListener('pointermove', (e) => {
+      const r = row.getBoundingClientRect();
+      row.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+      row.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+    });
+  });
+})();
