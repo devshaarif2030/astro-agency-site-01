@@ -1359,6 +1359,11 @@ html:has(#way-lime:checked) .hero-strip {
     height: 48px;
     margin: -24px 0 0 -24px;
   }
+  html.fx .cursor.mega {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+  }
   html.fx .cursor.view {
     width: 92px;
     height: 92px;
@@ -1451,11 +1456,17 @@ html:has(#way-lime:checked) .hero-strip {
     transform 0.45s var(--ease),
     visibility 0s;
 }
-.mega a {
+.links .mega a,
+.links .mega a:hover {
   color: #050505;
   padding: 0;
 }
-.mega a.pill-dark {
+.links .mega .mega-feature,
+.links .mega .mega-feature:hover {
+  color: #fff;
+}
+.links .mega a.pill-dark,
+.links .mega a.pill-dark:hover {
   color: #fff;
   padding: 0 20px;
 }

@@ -47,7 +47,9 @@
   document.addEventListener('pointerover', (e) => {
     const t = e.target;
     cur.classList.toggle('view', !!t.closest('.proj'));
-    cur.classList.toggle('link', !t.closest('.proj') && !!t.closest('a, button, label, summary'));
+    const inMega = !!t.closest('.mega');
+    cur.classList.toggle('mega', inMega);
+    cur.classList.toggle('link', !inMega && !t.closest('.proj') && !!t.closest('a, button, label, summary'));
   });
 
   // Magnetic buttons
