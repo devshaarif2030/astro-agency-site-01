@@ -33,6 +33,28 @@
   };
   addEventListener('scroll', () => { if (!scrolling) { scrolling = true; requestAnimationFrame(settle); } }, { passive: true });
 
+  // Mobile menu: full screen, circle reveal from the button
+  const mnav = document.getElementById('mnav'), burger = document.querySelector('.burger');
+  if (mnav && burger) {
+    const open = () => {
+      mnav.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => mnav.classList.add('open')));
+      root.classList.add('menu-open');
+      burger.setAttribute('aria-expanded', 'true');
+      setTimeout(() => mnav.querySelector('.mnav-close').focus(), 50);
+    };
+    const close = () => {
+      mnav.classList.remove('open');
+      root.classList.remove('menu-open');
+      burger.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { if (!mnav.classList.contains('open')) { mnav.hidden = true; mnav.querySelectorAll('details').forEach((d) => (d.open = false)); } }, 900);
+      burger.focus({ preventScroll: true });
+    };
+    burger.addEventListener('click', open);
+    mnav.addEventListener('click', (e) => { if (e.target.closest('[data-mnav-close]')) close(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && mnav.classList.contains('open')) close(); });
+  }
+
   if (!fine) return;
 
   // Work rail: pin the section on desktop and map vertical scroll to sideways movement
