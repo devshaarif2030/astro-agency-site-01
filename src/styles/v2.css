@@ -289,6 +289,10 @@ html:has(#way-lime:checked) .hero::after {
 .nav .pill-line {
   color: var(--on-field);
 }
+.nav .pill-line:hover,
+.nav .pill-line:focus-visible {
+  color: #050505;
+}
 @media (max-width: 860px) {
   .nav {
     grid-template-columns: 1fr auto;
@@ -1358,6 +1362,19 @@ html:has(#way-lime:checked) .hero-strip {
     width: 48px;
     height: 48px;
     margin: -24px 0 0 -24px;
+    background: transparent;
+    border: 1.5px solid #fff;
+  }
+  html.fx .cursor.link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    border-radius: 50%;
+    background: #fff;
   }
   html.fx .cursor.in-mega {
     width: 44px;
