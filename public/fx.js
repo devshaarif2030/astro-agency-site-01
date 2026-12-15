@@ -31,6 +31,27 @@
 
   if (!fine) return;
 
+  // Work rail: pin the section on desktop and map vertical scroll to sideways movement
+  const work = document.querySelector('.work'), rail = document.querySelector('.rail');
+  if (work && rail && innerWidth > 860) {
+    root.classList.add('pin');
+    let start = 0, dist = 0;
+    const measure = () => {
+      dist = rail.scrollWidth - rail.clientWidth;
+      work.style.setProperty('--pin-h', (innerHeight + dist) + 'px');
+      start = work.getBoundingClientRect().top + scrollY;
+      drive();
+    };
+    const drive = () => {
+      const p = Math.min(1, Math.max(0, (scrollY - start) / (dist || 1)));
+      rail.scrollLeft = p * dist;
+    };
+    addEventListener('scroll', drive, { passive: true });
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    measure();
+  }
+
   // Cursor
   const cur = document.querySelector('.cursor');
   let tx = -100, ty = -100, cx = -100, cy = -100, moving = false;

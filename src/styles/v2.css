@@ -948,6 +948,25 @@ html:has(#way-lime:checked) .hero-strip {
   scrollbar-width: none;
   scroll-timeline: --rail x;
 }
+/* desktop: section pins and vertical scroll drives the rail sideways (set up in fx.js) */
+html.pin .work {
+  height: var(--pin-h, auto);
+  padding-bottom: 0;
+  margin-bottom: clamp(40px, 6vw, 96px);
+}
+html.pin .work-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html.pin .rail {
+  overflow-x: hidden;
+  scroll-snap-type: none;
+  grid-auto-columns: min(78vw, 640px, calc((100vh - 330px) * 1.25));
+}
 .rail::-webkit-scrollbar {
   display: none;
 }
