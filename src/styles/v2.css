@@ -941,6 +941,7 @@ html:has(#way-lime:checked) .hero-strip {
   grid-auto-columns: min(78vw, 640px);
   gap: 16px;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   padding-inline: var(--pad);
   scroll-padding-inline: var(--pad);
@@ -962,10 +963,20 @@ html.pin .work-pin {
   flex-direction: column;
   justify-content: center;
 }
+html.pin .work-pin > * {
+  flex-shrink: 0;
+}
+html.pin .work-head {
+  margin-bottom: clamp(24px, 4vh, 48px);
+}
 html.pin .rail {
-  overflow-x: hidden;
+  overflow: hidden;
   scroll-snap-type: none;
-  grid-auto-columns: min(78vw, 640px, calc((100vh - 330px) * 1.25));
+  padding-block: 12px;
+  grid-auto-columns: min(78vw, 640px, calc((100vh - 400px) * 1.25));
+}
+html.pin .rail-foot {
+  margin-top: 16px;
 }
 .rail::-webkit-scrollbar {
   display: none;

@@ -37,7 +37,7 @@
 
   // Work rail: pin the section on desktop and map vertical scroll to sideways movement
   const work = document.querySelector('.work'), rail = document.querySelector('.rail');
-  if (work && rail && innerWidth > 860) {
+  if (work && rail && innerWidth > 860 && innerHeight > 620) {
     root.classList.add('pin');
     let start = 0, dist = 0;
     const measure = () => {
@@ -69,13 +69,20 @@
     tx = e.clientX; ty = e.clientY;
     if (!moving) { moving = true; requestAnimationFrame(follow); }
   }, { passive: true });
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target;
+  const mark = (t) => {
+    if (!t || !t.closest) return;
     cur.classList.toggle('view', !!t.closest('.proj'));
     const inMega = !!t.closest('.mega');
     cur.classList.toggle('in-mega', inMega);
     cur.classList.toggle('link', !inMega && !t.closest('.proj') && !!t.closest('a, button, label, summary'));
-  });
+  };
+  document.addEventListener('pointerover', (e) => mark(e.target));
+  // content moves under a still pointer while scrolling (pinned rail), so re-check what is under it
+  let checking = false;
+  addEventListener('scroll', () => {
+    if (checking || tx < 0) return; checking = true;
+    requestAnimationFrame(() => { checking = false; mark(document.elementFromPoint(tx, ty)); });
+  }, { passive: true });
 
   // Magnetic buttons
   document.querySelectorAll('[data-mag]').forEach((el) => {

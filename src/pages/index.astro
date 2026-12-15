@@ -8,6 +8,7 @@ import pharmacy from '../assets/work/pharmacy.jpg';
 import meta from '../assets/work/meta.png';
 import shelfwise from '../assets/work/shelfwise.png';
 import lead from '../assets/work/lead.png';
+import rental from '../assets/work/rental.jpg';
 import profile from '../assets/profile.png';
 
 const title = 'DevShaarif | Astro and WordPress development studio';
@@ -47,12 +48,13 @@ const services = [
 ];
 
 const work = [
+  { name: 'Pharmacy POS', kind: 'Next.js + Supabase', blurb: 'Sales, batches, expiry alerts and first-expiry-first-out dispensing for a small pharmacy.', img: pharmacy, href: 'https://devshaarif.com/case-studies/pharmacy-pos/', cta: 'Case study' },
+  { name: 'Instant Painting Quote', kind: 'Next.js', blurb: 'Homeowners get a price range in about a minute, priced the way pro estimators do it.', img: quote, href: 'https://devshaarif.com/case-studies/instant-painting-quote-tool/', cta: 'Case study' },
+  { name: 'Property Rental Manager', kind: 'Next.js + Supabase + Stripe', blurb: 'Rent, leases and repairs in one app, with a view for managers, tenants and staff.', img: rental, href: 'https://devshaarif.com/case-studies/property-rental-manager/', cta: 'Case study' },
   { name: 'AI SEO Meta Writer', kind: 'WordPress plugin', blurb: 'Bulk writes SEO titles and descriptions, you review each one, then it saves with undo.', img: meta, href: 'https://github.com/devshaarif2030/ai-seo-meta-writer', cta: 'View code' },
-  { name: 'Instant Painting Quote', kind: 'Next.js', blurb: 'Homeowners get a price range in two minutes, priced the way pro estimators do it.', img: quote, href: 'https://instant-painting-quote.vercel.app', cta: 'Live demo' },
-  { name: 'AI CV Screening Agent', kind: 'n8n + Gemini', blurb: 'Scores every CV against the must-haves with evidence, then emails a ranked shortlist.', img: cv, href: 'https://github.com/devshaarif2030/n8n-cv-screening-agent', cta: 'View code' },
-  { name: 'Pharmacy POS', kind: 'Next.js + Supabase', blurb: 'Sales, batches, expiry alerts and first-expiry-first-out dispensing for a small pharmacy.', img: pharmacy, href: 'https://devshaarif-pharmacy-pos.vercel.app', cta: 'Live demo' },
+  { name: 'AI CV Screening Agent', kind: 'n8n + Gemini', blurb: 'Scores every CV against the must-haves with evidence, then emails a ranked shortlist.', img: cv, href: 'https://devshaarif.com/case-studies/n8n-cv-screening-agent/', cta: 'Case study' },
   { name: 'Shelfwise Admin', kind: 'Next.js template', blurb: 'A 21 page inventory and POS dashboard template with dark mode and motion.', img: shelfwise, href: 'https://shelfwise-admin.vercel.app', cta: 'Live demo' },
-  { name: 'AI Lead Qualifier', kind: 'n8n', blurb: 'Scores inbound leads, replies within a minute and schedules the follow up.', img: lead, href: 'https://github.com/devshaarif2030/n8n-lead-qualifier', cta: 'View code' },
+  { name: 'AI Lead Qualifier', kind: 'n8n', blurb: 'Scores inbound leads, replies within a minute and schedules the follow up.', img: lead, href: 'https://devshaarif.com/case-studies/n8n-lead-qualifier/', cta: 'Case study' },
 ];
 
 const steps = [
@@ -97,7 +99,7 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
                   </li>
                 ))}
               </ul>
-              <a class="mega-feature" href="https://instant-painting-quote.vercel.app" rel="noopener">
+              <a class="mega-feature" href="https://devshaarif.com/case-studies/instant-painting-quote-tool/" rel="noopener">
                 <Picture src={quote} formats={['avif', 'webp']} widths={[480]} sizes="300px" alt="" loading="lazy" decoding="async" />
                 <span class="label">[ Featured build ]</span>
                 <b>Instant Painting Quote</b>
@@ -105,7 +107,7 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
             </div>
           </li>
           <li class="has-mega">
-            <a href="#work">Work<sup>(06)</sup> <Fragment set:html={chev} /></a>
+            <a href="#work">Work<sup>(07)</sup> <Fragment set:html={chev} /></a>
             <div class="mega">
               <div class="mega-intro">
                 <p class="label">[ Work ]</p>
@@ -121,10 +123,10 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
                   </li>
                 ))}
               </ul>
-              <a class="mega-feature" href="https://github.com/devshaarif2030/n8n-cv-screening-agent" rel="noopener">
-                <Picture src={cv} formats={['avif', 'webp']} widths={[480]} sizes="300px" alt="" loading="lazy" decoding="async" />
+              <a class="mega-feature" href="https://devshaarif.com/case-studies/pharmacy-pos/" rel="noopener">
+                <Picture src={pharmacy} formats={['avif', 'webp']} widths={[480]} sizes="300px" alt="" loading="lazy" decoding="async" />
                 <span class="label">[ Featured build ]</span>
-                <b>AI CV Screening Agent</b>
+                <b>Pharmacy POS</b>
               </a>
             </div>
           </li>
@@ -322,7 +324,7 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
         }
       </ul>
       <div class="wrap rail-foot rv">
-        <span class="label mute">01 — 06</span>
+        <span class="label mute">01 — 07</span>
         <span class="progress" aria-hidden="true"></span>
         <span class="label mute">Scroll sideways</span>
       </div>
