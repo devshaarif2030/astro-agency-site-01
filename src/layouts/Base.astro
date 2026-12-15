@@ -1,11 +1,12 @@
 ---
-import '../styles/global.css';
-
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
+  font?: string;
+  themeColor?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false, font = '/fonts/montserrat.woff2', themeColor = '#0a0a0a' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 
@@ -30,11 +31,12 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content={themeColor} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -53,5 +55,6 @@ const jsonLd = {
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
+    <slot name="scripts" />
   </body>
 </html>
