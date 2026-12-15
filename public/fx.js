@@ -48,7 +48,7 @@
     const t = e.target;
     cur.classList.toggle('view', !!t.closest('.proj'));
     const inMega = !!t.closest('.mega');
-    cur.classList.toggle('mega', inMega);
+    cur.classList.toggle('in-mega', inMega);
     cur.classList.toggle('link', !inMega && !t.closest('.proj') && !!t.closest('a, button, label, summary'));
   });
 

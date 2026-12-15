@@ -1359,10 +1359,24 @@ html:has(#way-lime:checked) .hero-strip {
     height: 48px;
     margin: -24px 0 0 -24px;
   }
-  html.fx .cursor.mega {
-    width: 10px;
-    height: 10px;
-    margin: -5px 0 0 -5px;
+  html.fx .cursor.in-mega {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    background: transparent;
+    border: 1.5px solid #050505;
+    mix-blend-mode: normal;
+  }
+  html.fx .cursor.in-mega::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    border-radius: 50%;
+    background: #050505;
   }
   html.fx .cursor.view {
     width: 92px;
