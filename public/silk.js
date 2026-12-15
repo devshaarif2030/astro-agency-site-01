@@ -18,7 +18,7 @@
     const off = canvas.transferControlToOffscreen();
     const worker = new Worker('/silk-worker.js');
     worker.onmessage = () => canvas.classList.add('on');
-    worker.postMessage({ type: 'init', canvas: off, colors: flat(checked ? checked.value : 'teal'), still: false, ...dims() }, [off]);
+    worker.postMessage({ type: 'init', canvas: off, colors: flat(checked ? checked.value : 'teal'), still: false, ts: Number(new URLSearchParams(location.search).get('ts')) || 1, ...dims() }, [off]);
     let pend = false, px = 0.6, py = 0.5;
     const hero = canvas.parentElement;
     hero.addEventListener('pointermove', (e) => {

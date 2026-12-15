@@ -17,6 +17,9 @@ col+=(h(gl_FragCoord.xy+t)-.5)*.025;
 gl_FragColor=vec4(col,1.);}`;
 let gl, uR, uT, uC, uM, mx = 0.6, my = 0.5, tmx = 0.6, tmy = 0.5, w = 1, h = 1, cur, from, to, blendStart = 0, last = 0, t0 = performance.now(), running = false, still = false, timer = 0;
 const BLEND = 1100;
+let ts = 1; // time scale, only changed for frame-by-frame video capture
+const T0 = performance.now();
+const clock = () => T0 + (performance.now() - T0) * ts;
 const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
 const init = (canvas) => {
   gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
@@ -54,19 +57,19 @@ const draw = (now) => {
 const tick = () => {
   timer = 0;
   if (!running) return;
-  const now = performance.now();
+  const now = clock();
   draw(now);
-  if (!still || from !== to || Math.abs(tmx - mx) + Math.abs(tmy - my) > 0.002) timer = setTimeout(tick, Math.max(0, 40 - (performance.now() - now)));
+  if (!still || from !== to || Math.abs(tmx - mx) + Math.abs(tmy - my) > 0.002) timer = setTimeout(tick, Math.max(0, 40 - (clock() - now) / ts));
 };
 const kick = () => { if (running && !timer) timer = setTimeout(tick, 0); };
 let first = true;
 onmessage = ({ data: m }) => {
   if (m.type === 'init') {
-    still = m.still; cur = from = to = m.colors; w = m.w; h = m.h;
+    still = m.still; ts = m.ts || 1; t0 = T0; cur = from = to = m.colors; w = m.w; h = m.h;
     if (!init(m.canvas)) return;
-    running = true; draw(performance.now()); postMessage('ready'); kick();
+    running = true; draw(clock()); postMessage('ready'); kick();
   } else if (m.type === 'size') { w = m.w; h = m.h; kick(); }
-  else if (m.type === 'colors') { from = cur; to = m.colors; blendStart = performance.now(); kick(); }
+  else if (m.type === 'colors') { from = cur; to = m.colors; blendStart = clock(); kick(); }
   else if (m.type === 'mouse') { tmx = m.x; tmy = m.y; kick(); }
   else if (m.type === 'run') { running = m.on; if (running) kick(); }
 };
