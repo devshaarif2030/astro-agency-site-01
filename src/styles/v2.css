@@ -1889,3 +1889,19 @@ html:has(#way-lime:checked) .burger i::after {
 .mnav > .wrap {
   width: 100%;
 }
+.mnav-sub {
+  overflow: hidden;
+}
+.mnav-list summary:focus-visible {
+  outline: none;
+}
+.mnav-list summary:focus-visible b {
+  color: var(--accent);
+}
+.mnav-list details[open].closing .plus::after {
+  transform: rotate(90deg);
+}
+.mnav-list details[open] summary b {
+  color: var(--accent);
+  transition: color 0.4s var(--ease);
+}

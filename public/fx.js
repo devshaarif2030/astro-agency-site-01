@@ -50,6 +50,25 @@
       setTimeout(() => { if (!mnav.classList.contains('open')) { mnav.hidden = true; mnav.querySelectorAll('details').forEach((d) => (d.open = false)); } }, 900);
       burger.focus({ preventScroll: true });
     };
+    // Accordion: animate the sub list height, one section open at a time
+    const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const fold = (d) => {
+      const sub = d.querySelector('.mnav-sub');
+      d.classList.add('closing');
+      const a = sub.animate([{ height: sub.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 450, easing: ease });
+      a.onfinish = () => { d.open = false; d.classList.remove('closing'); };
+    };
+    mnav.querySelectorAll('.mnav-list details').forEach((d) => {
+      d.querySelector('summary').addEventListener('click', (e) => {
+        e.preventDefault();
+        if (d.open) { fold(d); return; }
+        mnav.querySelectorAll('.mnav-list details[open]').forEach((o) => o !== d && fold(o));
+        d.open = true;
+        const sub = d.querySelector('.mnav-sub');
+        sub.animate([{ height: '0px', opacity: 0 }, { height: sub.offsetHeight + 'px', opacity: 1 }], { duration: 600, easing: ease });
+      });
+    });
+
     burger.addEventListener('click', open);
     mnav.addEventListener('click', (e) => { if (e.target.closest('[data-mnav-close]')) close(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && mnav.classList.contains('open')) close(); });
