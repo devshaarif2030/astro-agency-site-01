@@ -5,13 +5,17 @@
   root.classList.add('fx');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Reveal fallback where CSS scroll-driven animations are not supported
-  if (!(window.CSS && CSS.supports('animation-timeline: view()'))) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  // Reveal: fade up once on entry, siblings stagger
+  const rvs = [...document.querySelectorAll('.rv')];
+  for (const el of rvs) {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('rv'));
+    const i = sibs.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', Math.min(i * 0.12, 0.6).toFixed(2) + 's');
   }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  rvs.forEach((el) => io.observe(el));
 
   // Marquees speed up and skew with scroll velocity
   const tracks = [...document.querySelectorAll('.big-mq .track, .ticker-track')];

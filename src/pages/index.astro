@@ -157,7 +157,7 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
             Independent studio with five plus years of production WordPress, now building on Astro.
             Websites your team can edit and Google can read, for brands in the US, UK, Europe and Australia.
           </p>
-          <div class="ctas">
+          <div class="ctas rv">
             <a class="pill pill-dark" data-mag href="#contact">Start a project <Fragment set:html={arrow} /></a>
             <a class="pill pill-light" data-mag href="#work">See work</a>
           </div>
@@ -294,7 +294,7 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
       <ul class="rail" aria-label="Projects">
         {
           work.map((w) => (
-            <li class="proj" data-tilt>
+            <li class="proj rv" data-tilt>
               <div class="shot">
                 <Picture
                   src={w.img}
@@ -321,7 +321,7 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
           ))
         }
       </ul>
-      <div class="wrap rail-foot">
+      <div class="wrap rail-foot rv">
         <span class="label mute">01 — 06</span>
         <span class="progress" aria-hidden="true"></span>
         <span class="label mute">Scroll sideways</span>
@@ -351,24 +351,24 @@ const star = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill
   <footer id="contact" class="outro">
     <div class="wrap outro-grid">
       <div>
-        <p class="label">[ Have something in mind ]</p>
-        <h2>Let’s make your site<br />fast and easy to edit.</h2>
+        <p class="label rv">[ Have something in mind ]</p>
+        <h2 class="rv">Let’s make your site<br />fast and easy to edit.</h2>
         <div class="ctas">
           <a class="pill pill-accent" data-mag href="mailto:hello@devshaarif.com">Start a conversation <Fragment set:html={arrow} /></a>
           <a class="pill pill-line" href="https://linkedin.com/in/devshaarif" rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <div class="contact-list">
+      <div class="contact-list rv">
         <a href="mailto:hello@devshaarif.com">hello@devshaarif.com</a>
         <a href="https://devshaarif.com">devshaarif.com</a>
         <a href="https://github.com/devshaarif2030" rel="noopener">GitHub</a>
       </div>
     </div>
-    <div class="wrap foot-row">
+    <div class="wrap foot-row rv">
       <p>© 2026 DevShaarif. Remote, worldwide.</p>
       <p>Built with Astro. Zero framework JavaScript.</p>
     </div>
-    <p class="giant wrap" aria-hidden="true">devshaarif</p>
+    <p class="giant wrap rv" aria-hidden="true">devshaarif</p>
   </footer>
 
   <div class="cursor" aria-hidden="true"><span>View</span></div>
