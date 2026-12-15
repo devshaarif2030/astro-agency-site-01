@@ -1,0 +1,17 @@
+{
+  "name": "astro-agency-homepage",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Concept agency homepage built with Astro. Near zero JavaScript, tuned for Lighthouse 100.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  }
+}
