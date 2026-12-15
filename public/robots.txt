@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devshaarif-agency.vercel.app/sitemap-index.xml
+Sitemap: https://astro-agency-site-01.vercel.app/sitemap-index.xml
